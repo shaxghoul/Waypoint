@@ -13,9 +13,11 @@ import lol.vedant.waypoint.database.SQLite;
 import lol.vedant.waypoint.listener.WaypointListener;
 import lol.vedant.waypoint.menu.ChatInputManager;
 import lol.vedant.waypoint.menu.MenuListener;
+import lol.vedant.waypoint.papi.WaypointExpansion;
 import lol.vedant.waypoint.waypoint.WaypointManager;
 import me.despical.commandframework.CommandFramework;
 import org.bstats.bukkit.Metrics;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -73,6 +75,10 @@ public final class Waypoint extends JavaPlugin implements WaypointAPI {
         commandFramework = new CommandFramework(this);
         commandFramework.registerCommands(new WaypointCommand());
         commandFramework.registerCommands(new WaypointCreateCommand());
+
+        if(Bukkit.getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            new WaypointExpansion().register();
+        }
 
         getServer().getPluginManager().registerEvents(new WaypointListener(), this);
         getServer().getPluginManager().registerEvents(new MenuListener(), this);

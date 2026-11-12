@@ -18,6 +18,7 @@ public interface PWaypointManager {
 
     boolean hasActiveWaypoint(Player player);
 
+    public PWaypoint getActiveWaypoint(Player player);
 
 
 

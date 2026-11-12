@@ -12,8 +12,10 @@ import me.despical.commandframework.CommandArguments;
 import me.despical.commandframework.annotations.Command;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class WaypointCommand {
@@ -124,6 +126,17 @@ public class WaypointCommand {
         Player player = args.getSender();
         List<PWaypoint> global = plugin.getDatabase().getAllWaypoints();
         new GlobalWaypointsMenu(global, 0).open(player);
+    }
+
+    @Command(
+            name = "waypoint",
+            senderType = Command.SenderType.BOTH
+    )
+    public void waypointCommand(CommandArguments args) {
+        CommandSender sender = args.getSender();
+
+        sender.sendMessage(Util.cc("&fRunning &6Waypoint &fversion &6v" + plugin.getDescription().getVersion()));
+        sender.sendMessage(Util.cc("&fFor help run &6/waypoint help"));
     }
 
     @Command(
