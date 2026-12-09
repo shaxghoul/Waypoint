@@ -39,7 +39,7 @@ public class GlobalWaypointsMenu extends Menu {
                             player.closeInventory();
                         } else if (clickType.isRightClick() && player.hasPermission("waypoints.admin")) {
                             plugin.getDatabase().deleteWaypoint(wp.getIdentifier());
-                            player.sendMessage(Util.cc("&cGlobal waypoint &f" + wp.getName() + " &cdeleted!"));
+                            player.sendMessage(Util.cc("&cPonto de REF global &f" + wp.getName() + " &capagado!"));
                             List<PWaypoint> updated = plugin.getDatabase().getAllWaypoints();
                             int targetPage = Math.min(page, Math.max(0, (int) Math.ceil((double) updated.size() / ITEMS_PER_PAGE) - 1));
                             new GlobalWaypointsMenu(updated, targetPage).open(player);
@@ -52,14 +52,14 @@ public class GlobalWaypointsMenu extends Menu {
         if (page > 0) {
             setItem(27, new MenuItem(
                     new ItemBuilder(XMaterial.ARROW.get())
-                            .name(Util.cc("&ePrevious Page"))
+                            .name(Util.cc("&ePágina Anterior"))
                             .build(),
                     (player, clickType) -> new GlobalWaypointsMenu(waypoints, page - 1).open(player)
             ));
         } else {
             setItem(27, new MenuItem(
                     new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.get())
-                            .name(Util.cc("&7Previous Page"))
+                            .name(Util.cc("&7Página Anterior"))
                             .build()
             ));
         }
@@ -67,8 +67,8 @@ public class GlobalWaypointsMenu extends Menu {
         // Back to personal waypoints
         setItem(31, new MenuItem(
                 new ItemBuilder(XMaterial.COMPASS.get())
-                        .name(Util.cc("&aPersonal Waypoints"))
-                        .lore(Util.cc("&7Click to view your personal waypoints"))
+                        .name(Util.cc("&aPontos de REF Pessoais"))
+                        .lore(Util.cc("&7Clica para ver os teus pontos de REF pessoais"))
                         .build(),
                 (player, clickType) -> {
                     List<PWaypoint> personal = plugin.getDatabase().getAllPlayerWaypoints(player.getUniqueId());
@@ -79,14 +79,14 @@ public class GlobalWaypointsMenu extends Menu {
         if (page < totalPages - 1) {
             setItem(35, new MenuItem(
                     new ItemBuilder(XMaterial.ARROW.get())
-                            .name(Util.cc("&eNext Page"))
+                            .name(Util.cc("&ePágina Seguinte"))
                             .build(),
                     (player, clickType) -> new GlobalWaypointsMenu(waypoints, page + 1).open(player)
             ));
         } else {
             setItem(35, new MenuItem(
                     new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.get())
-                            .name(Util.cc("&7Next Page"))
+                            .name(Util.cc("&7Página Seguinte"))
                             .build()
             ));
         }
@@ -94,16 +94,16 @@ public class GlobalWaypointsMenu extends Menu {
 
     private static String buildTitle(int total, int page) {
         int totalPages = Math.max(1, (int) Math.ceil((double) total / ITEMS_PER_PAGE));
-        return Util.cc("&bGlobal Waypoints &7(" + (page + 1) + "/" + totalPages + ")");
+        return Util.cc("&bPontos de REF Globais &7(" + (page + 1) + "/" + totalPages + ")");
     }
 
     private List<String> buildLore(PWaypoint wp) {
         List<String> lore = new ArrayList<>();
         if (wp.getLocation() != null && wp.getLocation().getWorld() != null) {
-            lore.add(Util.cc("&7Location: &f" + Util.fromLocation(wp.getLocation())));
+            lore.add(Util.cc("&7Local: &f" + Util.fromLocation(wp.getLocation())));
         }
-        lore.add(Util.cc("&7Left-click: &aNavigate"));
-        lore.add(Util.cc("&7Right-click: &cDelete &7(admin only)"));
+        lore.add(Util.cc("&7Clique esquerdo: &aNavegar"));
+        lore.add(Util.cc("&7Clique direito: &cApagar &7(apenas admin)"));
         return lore;
     }
 }
