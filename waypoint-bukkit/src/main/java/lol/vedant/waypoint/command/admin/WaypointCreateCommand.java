@@ -26,7 +26,7 @@ public class WaypointCreateCommand {
         Player player = args.getSender();
 
         if (args.getLength() < 1) {
-            player.sendMessage(Util.cc("&cUsage: /waypoint-admin create <id> [display name...]"));
+            player.sendMessage(Util.cc("&cUtilização: /waypoint-admin create <id> [nome de exibição...]"));
             return;
         }
 
@@ -62,7 +62,7 @@ public class WaypointCreateCommand {
     )
     public void deleteGlobalWaypoint(CommandArguments args) {
         if (args.getLength() < 1) {
-            args.getSender().sendMessage(Util.cc("&cUsage: /waypoint-admin delete <id>"));
+            args.getSender().sendMessage(Util.cc("&cUtilização: /waypoint-admin delete <id>"));
             return;
         }
 
@@ -93,7 +93,7 @@ public class WaypointCreateCommand {
             Player player = args.getSender();
             new GlobalWaypointsMenu(waypoints, 0).open(player);
         } else {
-            args.getSender().sendMessage(Util.cc("&6Global Waypoints &7(" + waypoints.size() + "):"));
+            args.getSender().sendMessage(Util.cc("&6Pontos de REF Globais &7(" + waypoints.size() + "):"));
             for (PWaypoint wp : waypoints) {
                 args.getSender().sendMessage(Util.cc("  &7- &f" + wp.getName() + " &7(" + wp.getIdentifier() + ")"));
             }
