@@ -49,7 +49,7 @@ public class WaypointManager implements PWaypointManager {
             PlayerWaypoint pWaypoint = new PlayerWaypoint(id, name, loc);
             loadedWaypoints.put(id, pWaypoint);
 
-            plugin.getLogger().info("Loaded waypoint with ID: " + id);
+            plugin.getLogger().info("Ponto de REF carregado com o ID: " + id);
         }
 
     }
@@ -59,7 +59,7 @@ public class WaypointManager implements PWaypointManager {
     public void createWaypoint(Player player, String id) {
 
         if(waypointsFile.contains(id.toLowerCase())) {
-            player.sendMessage(ChatColor.RED + "The waypoint with the " + id + " ID already exists!");
+            player.sendMessage(ChatColor.RED + "Já existe um Ponto de REF com o ID " + id + "!");
             return;
         }
         Location loc = player.getLocation();
