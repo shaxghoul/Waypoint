@@ -49,14 +49,14 @@ public class WaypointsMenu extends Menu {
         if (page > 0) {
             setItem(27, new MenuItem(
                     new ItemBuilder(XMaterial.ARROW.get())
-                            .name(Util.cc("&ePrevious Page"))
+                            .name(Util.cc("&ePágina Anterior"))
                             .build(),
                     (player, clickType) -> new WaypointsMenu(waypoints, page - 1).open(player)
             ));
         } else {
             setItem(27, new MenuItem(
                     new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.get())
-                            .name(Util.cc("&7Previous Page"))
+                            .name(Util.cc("&7Página Anterior"))
                             .build()
             ));
         }
@@ -64,8 +64,8 @@ public class WaypointsMenu extends Menu {
         // Global waypoints button
         setItem(29, new MenuItem(
                 new ItemBuilder(XMaterial.NETHER_STAR.get())
-                        .name(Util.cc("&bGlobal Waypoints"))
-                        .lore(Util.cc("&7View global waypoints"))
+                        .name(Util.cc("&bPontos de REF Globais"))
+                        .lore(Util.cc("&7Ver pontos de REF globais"))
                         .build(),
                 (player, clickType) -> {
                     List<PWaypoint> global = plugin.getDatabase().getAllWaypoints();
@@ -76,24 +76,24 @@ public class WaypointsMenu extends Menu {
         // Create new waypoint button
         setItem(31, new MenuItem(
                 new ItemBuilder(XMaterial.LIME_CONCRETE.get())
-                        .name(Util.cc("&aCreate Waypoint"))
-                        .lore(Util.cc("&7Click to create a new personal waypoint"))
+                        .name(Util.cc("&aCriar Ponto de REF"))
+                        .lore(Util.cc("&7Clica para criar um novo ponto de REF pessoal"))
                         .build(),
-                (player, clickType) -> new CreateWaypointMenu("Create Waypoint", 3).open(player)
+                (player, clickType) -> new CreateWaypointMenu("Criar Ponto de REF", 3).open(player)
         ));
 
         // Stop active waypoint button
         setItem(33, new MenuItem(
                 new ItemBuilder(XMaterial.BARRIER.get())
-                        .name(Util.cc("&cStop Active Waypoint"))
-                        .lore(Util.cc("&7Click to stop your current navigation"))
+                        .name(Util.cc("&cParar Ponto de REF Ativo"))
+                        .lore(Util.cc("&7Clica para parar a navegação atual"))
                         .build(),
                 (player, clickType) -> {
                     if (plugin.getWaypointManager().hasActiveWaypoint(player)) {
                         plugin.getWaypointManager().stopWaypoint(player);
-                        player.sendMessage(Util.cc("&cYour active waypoint has been stopped."));
+                        player.sendMessage(Util.cc("&cO teu ponto de REF ativo foi parado."));
                     } else {
-                        player.sendMessage(Util.cc("&cYou don't have an active waypoint."));
+                        player.sendMessage(Util.cc("&cNão tens nenhum ponto de REF ativo."));
                     }
                 }
         ));
@@ -101,14 +101,14 @@ public class WaypointsMenu extends Menu {
         if (page < totalPages - 1) {
             setItem(35, new MenuItem(
                     new ItemBuilder(XMaterial.ARROW.get())
-                            .name(Util.cc("&eNext Page"))
+                            .name(Util.cc("&ePágina Seguinte"))
                             .build(),
                     (player, clickType) -> new WaypointsMenu(waypoints, page + 1).open(player)
             ));
         } else {
             setItem(35, new MenuItem(
                     new ItemBuilder(XMaterial.GRAY_STAINED_GLASS_PANE.get())
-                            .name(Util.cc("&7Next Page"))
+                            .name(Util.cc("&7Página Seguinte"))
                             .build()
             ));
         }
@@ -116,17 +116,16 @@ public class WaypointsMenu extends Menu {
 
     private static String buildTitle(int total, int page) {
         int totalPages = Math.max(1, (int) Math.ceil((double) total / ITEMS_PER_PAGE));
-        return Util.cc("&6Your Waypoints &7(" + (page + 1) + "/" + totalPages + ")");
+        return Util.cc("&6Os Teus Pontos de REF &7(" + (page + 1) + "/" + totalPages + ")");
     }
 
     private List<String> buildWaypointLore(PWaypoint wp) {
         List<String> lore = new ArrayList<>();
         if (wp.getLocation() != null && wp.getLocation().getWorld() != null) {
-            lore.add(Util.cc("&7Location: &f" + Util.fromLocation(wp.getLocation())));
+            lore.add(Util.cc("&7Local: &f" + Util.fromLocation(wp.getLocation())));
         }
-        lore.add(Util.cc("&7Left-click: &aNavigate"));
-        lore.add(Util.cc("&7Right-click: &eEdit / Delete"));
+        lore.add(Util.cc("&7Clique esquerdo: &aNavegar"));
+        lore.add(Util.cc("&7Clique direito: &eEditar / Apagar"));
         return lore;
     }
 }
-
