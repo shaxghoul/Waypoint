@@ -25,8 +25,8 @@ public class CreateWaypointMenu extends Menu {
         if(name.isEmpty()) {
             setItem(12, new MenuItem(
                     new ItemBuilder(XMaterial.OAK_SIGN.get())
-                            .name(Util.cc("&aSet waypoint name"))
-                            .lore(Util.cc("&eClick to change"))
+                            .name(Util.cc("&aDefinir nome do ponto de REF"))
+                            .lore(Util.cc("&eClica para alterar"))
                             .build(),
 
                     (player, clickType) -> {
@@ -43,7 +43,7 @@ public class CreateWaypointMenu extends Menu {
             setItem(12, new MenuItem(
                     new ItemBuilder(XMaterial.OAK_SIGN.get())
                             .name(Util.cc("&a" + name))
-                            .lore(Util.cc("&eClick to change"))
+                            .lore(Util.cc("&eClica para alterar"))
                             .build(),
                     (player, clickType) -> {
                         player.closeInventory();
@@ -59,8 +59,8 @@ public class CreateWaypointMenu extends Menu {
         if(location == null) {
             setItem(14, new MenuItem(
                     new ItemBuilder(XMaterial.RED_WOOL.get())
-                            .name(Util.cc("&aSet waypoint location"))
-                            .lore(Util.cc("&eClick to set your current location"))
+                            .name(Util.cc("&aDefinir local do ponto de REF"))
+                            .lore(Util.cc("&eClica para definir a tua localização atual"))
                             .build(),
                     (player, clickType) -> {
                         this.location = player.getLocation();
@@ -71,9 +71,9 @@ public class CreateWaypointMenu extends Menu {
         } else {
             setItem(14, new MenuItem(
                     new ItemBuilder(XMaterial.GREEN_WOOL.get())
-                            .name(Util.cc("&aWaypoint location"))
-                            .addLore(Util.cc("&eLocation: &f" + Util.fromLocation(location)))
-                            .addLore(Util.cc("&eClick to update to your current location"))
+                            .name(Util.cc("&aLocal do ponto de REF"))
+                            .addLore(Util.cc("&eLocal: &f" + Util.fromLocation(location)))
+                            .addLore(Util.cc("&eClica para atualizar para a tua localização atual"))
                             .build(),
                     (player, clickType) -> {
                         this.location = player.getLocation();
@@ -85,7 +85,7 @@ public class CreateWaypointMenu extends Menu {
 
         setItem(22, new MenuItem(
                 new ItemBuilder(XMaterial.LIME_CONCRETE.get())
-                        .name(Util.cc("&aSave"))
+                        .name(Util.cc("&aGuardar"))
                         .build(),
                 (player, clickType) -> {
                     if(clickType.isLeftClick()) {
