@@ -29,7 +29,7 @@ public class WaypointCommand {
     public void waypointStart(CommandArguments args) {
 
         if (args.getArguments().length < 3) {
-            args.getSender().sendMessage(Util.cc("&cUsage: /waypoint start <x> <y> <z> [player]"));
+            args.getSender().sendMessage(Util.cc("&cUtilização: /waypoint start <x> <y> <z> [jogador]"));
             return;
         }
 
@@ -43,16 +43,16 @@ public class WaypointCommand {
                 PlayerWaypoint waypoint = new PlayerWaypoint(
                         "player_waypoint_" + player.getUniqueId().toString(),
                         player,
-                        "Waypoint",
+                        "Ponto de REF",
                         new Location(player.getWorld(), x, y, z)
                 );
                 plugin.getWaypointManager().startWaypoint(player, waypoint);
-                player.sendMessage(Messages.get("waypoint-started", "%name%", "Waypoint"));
+                player.sendMessage(Messages.get("waypoint-started", "%name%", "Ponto de REF"));
                 return;
             }
 
             if (args.getArguments().length < 4) {
-                args.getSender().sendMessage(Util.cc("&cUsage: /waypoint start <x> <y> <z> <player>"));
+                args.getSender().sendMessage(Util.cc("&cUtilização: /waypoint start <x> <y> <z> <jogador>"));
                 return;
             }
 
@@ -65,7 +65,7 @@ public class WaypointCommand {
             PlayerWaypoint waypoint = new PlayerWaypoint(
                     "player_waypoint_" + target.getUniqueId(),
                     target,
-                    "Waypoint",
+                    "Ponto de REF",
                     new Location(target.getWorld(), x, y, z)
             );
             plugin.getWaypointManager().startWaypoint(target, waypoint);
@@ -81,7 +81,7 @@ public class WaypointCommand {
     )
     public void createWaypoint(CommandArguments args) {
         Player player = args.getSender();
-        new CreateWaypointMenu("Create Waypoint", 3).open(player);
+        new CreateWaypointMenu("Criar Ponto de REF", 3).open(player);
     }
 
     @Command(
@@ -91,7 +91,7 @@ public class WaypointCommand {
     public void deleteWaypoint(CommandArguments args) {
         Player player = args.getSender();
         if (args.getLength() < 1) {
-            player.sendMessage(Util.cc("&cUsage: /waypoint delete <identifier>"));
+            player.sendMessage(Util.cc("&cUtilização: /waypoint delete <identificador>"));
             return;
         }
         String identifier = args.getArgument(0);
@@ -135,8 +135,8 @@ public class WaypointCommand {
     public void waypointCommand(CommandArguments args) {
         CommandSender sender = args.getSender();
 
-        sender.sendMessage(Util.cc("&fRunning &6Waypoint &fversion &6v" + plugin.getDescription().getVersion()));
-        sender.sendMessage(Util.cc("&fFor help run &6/waypoint help"));
+        sender.sendMessage(Util.cc("&fA executar &6Waypoint &fversão &6v" + plugin.getDescription().getVersion()));
+        sender.sendMessage(Util.cc("&fPara ajuda, executa &6/waypoint help"));
     }
 
     @Command(
