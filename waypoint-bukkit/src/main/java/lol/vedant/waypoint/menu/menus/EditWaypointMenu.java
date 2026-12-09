@@ -17,13 +17,13 @@ public class EditWaypointMenu extends Menu {
     Waypoint plugin = Waypoint.getInstance();
 
     public EditWaypointMenu(PWaypoint waypoint, List<PWaypoint> allWaypoints, int page) {
-        super(Util.cc("&6Edit: &f" + waypoint.getName()), 3);
+        super(Util.cc("&6Editar: &f" + waypoint.getName()), 3);
 
         // Navigate to waypoint
         setItem(10, new MenuItem(
                 new ItemBuilder(XMaterial.COMPASS.get())
-                        .name(Util.cc("&aNavigate"))
-                        .lore(Util.cc("&7Click to navigate to this waypoint"))
+                        .name(Util.cc("&aNavegar"))
+                        .lore(Util.cc("&7Clica para navegar para este ponto de REF"))
                         .build(),
                 (player, clickType) -> {
                     waypoint.setPlayer(player);
@@ -36,7 +36,7 @@ public class EditWaypointMenu extends Menu {
         List<String> infoLore = new ArrayList<>();
         infoLore.add(Util.cc("&7ID: &f" + waypoint.getIdentifier()));
         if (waypoint.getLocation() != null && waypoint.getLocation().getWorld() != null) {
-            infoLore.add(Util.cc("&7Location: &f" + Util.fromLocation(waypoint.getLocation())));
+            infoLore.add(Util.cc("&7Local: &f" + Util.fromLocation(waypoint.getLocation())));
         }
         setItem(13, new MenuItem(
                 new ItemBuilder(XMaterial.OAK_SIGN.get())
@@ -48,12 +48,12 @@ public class EditWaypointMenu extends Menu {
         // Delete waypoint
         setItem(16, new MenuItem(
                 new ItemBuilder(XMaterial.BARRIER.get())
-                        .name(Util.cc("&cDelete Waypoint"))
-                        .lore(Util.cc("&7Click to permanently delete this waypoint"))
+                        .name(Util.cc("&cApagar ponto de REF"))
+                        .lore(Util.cc("&7Clica para apagares permanentemente este ponto de REF"))
                         .build(),
                 (player, clickType) -> {
                     plugin.getDatabase().deletePlayerWaypoint(player.getUniqueId(), waypoint.getIdentifier());
-                    player.sendMessage(Util.cc("&aWaypoint &f" + waypoint.getName() + " &adeleted!"));
+                    player.sendMessage(Util.cc("&aPonto de REF &f" + waypoint.getName() + " &aapagado!"));
                     XSound.ENTITY_ITEM_BREAK.play(player);
                     List<PWaypoint> updated = plugin.getDatabase().getAllPlayerWaypoints(player.getUniqueId());
                     int targetPage = Math.min(page, Math.max(0, (int) Math.ceil((double) updated.size() / 27) - 1));
@@ -64,11 +64,10 @@ public class EditWaypointMenu extends Menu {
         // Back to waypoints list
         setItem(22, new MenuItem(
                 new ItemBuilder(XMaterial.ARROW.get())
-                        .name(Util.cc("&eBack"))
-                        .lore(Util.cc("&7Return to your waypoints list"))
+                        .name(Util.cc("&eVoltar"))
+                        .lore(Util.cc("&7Regressar à lista de pontos de REF"))
                         .build(),
                 (player, clickType) -> new WaypointsMenu(allWaypoints, page).open(player)
         ));
     }
 }
-
