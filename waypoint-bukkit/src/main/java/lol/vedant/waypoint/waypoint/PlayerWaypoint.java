@@ -93,7 +93,7 @@ public class PlayerWaypoint implements PWaypoint {
                 location,
                 Util.cc(Arrays.asList(
                         "&6✦ &e" + name + " &6✦",
-                        "&7⬛ &cDistance: &f" + Math.round(player.getLocation().distance(location)) + " &7blocks"
+                        "&7⬛ &cDistância: &f" + Math.round(player.getLocation().distance(location)) + " &7blocos"
                 )),
                 0
         );
@@ -134,7 +134,7 @@ public class PlayerWaypoint implements PWaypoint {
 
                     hologram.getDisplay().setText(String.join("\n", Util.cc(Arrays.asList(
                             "&6✦ &e" + name + yIndicator + " &6✦",
-                            "&7⬛ &cDistance: &f" + Math.round(player.getLocation().distance(location)) + " &7blocks"
+                            "&7⬛ &cDistância: &f" + Math.round(player.getLocation().distance(location)) + " &7blocos"
                     ))));
                     hologramManager.updateHologramText(player, hologram);
 
